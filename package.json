@@ -1,11 +1,12 @@
 {
   "name": "prof-younes-academy",
   "private": true,
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "predev": "node scripts/extract-portrait.mjs",
     "dev": "next dev",
-    "prebuild": "npm run test:access && node scripts/extract-portrait.mjs",
+    "prebuild": "npm run test:access",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
