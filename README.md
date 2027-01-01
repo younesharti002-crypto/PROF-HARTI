@@ -1,128 +1,51 @@
-# PROF HARTI Academy
+# PROF YOUNES Academy
 
-**PROF HARTI Academy** is a bilingual (Arabic/French), subscriber-only educational platform for Physics & Chemistry students preparing for the Moroccan BAC.
+**PROF YOUNES Academy** is a bilingual Arabic/French educational platform for Moroccan middle-school students in **1AC, 2AC and 3AC**.
 
-## MVP status
+This repository branch is a separate adaptation of the PROF HARTI platform core. The PROF HARTI `main` branch remains untouched.
 
-The core MVP is implemented and release-ready on the `mvp-content-workflow` branch.
+## Target learning paths
 
-Implemented modules:
+- Enseignement ordinaire / المدرسة العادية
+- Écoles Pionnières / مدارس الريادة
 
-- Public bilingual landing page (AR/FR, RTL/LTR)
-- WhatsApp phone + password authentication
-- Roles: STUDENT / TEACHER / ADMIN
-- Subscription access states: PENDING / ACTIVE / SUSPENDED / EXPIRED
-- Academic structure: year / level / stream / subject / group
-- Teacher Content Studio: Course → Chapter → Lesson
-- Lesson resources: video + PDF
-- Draft / Published / Archived content workflow
-- Student course library with entitlement filtering
-- Lesson viewer and real lesson progress tracking
-- Live Classes scheduling and lifecycle
-- Student Live + Replays hub
-- Exercises + Quizzes authoring
-- Server-side quiz grading, attempts and scores
-- Student dashboard with real progress / live / replay / assessment data
-- Admin password reset and academic administration
-- Access-control regression tests before production builds
+The platform must keep these paths separate in student profiles, course publishing and content access. The existing `stream` field remains reserved for genuine streams/branches and must not be reused as a curriculum path.
 
-## Deferred from this MVP
+## Current adaptation
 
-The Parent experience is intentionally deferred to the final extended version. Parent UI, parent dashboards and parent notifications are not required to ship the current MVP.
+- Arabic/French public copy and identity updated to PROF YOUNES.
+- Public landing page now presents both learning paths and 1AC–3AC.
+- Official social links are maintained in `src/config/teacher.ts`.
+- A temporary PROF YOUNES icon/wordmark is provided; the approved teacher portrait should replace the placeholder when supplied.
+- Student authentication, roles, subscriptions, content workflow, lives, assessments and progress are inherited from the tested platform core but must be validated with a separate database before deployment.
 
-Offline/PWA enhancements and additional notification channels are also future extensions.
+## Technical stack
 
-## Student flow
-
-`Subscription confirmed → Account activated → WhatsApp + password login → Dashboard → Courses / Live / Replays / Exercises → Progress & Scores`
-
-There is **no public student self-signup** in the MVP.
-
-## Teacher flow
-
-`Teacher login → Studio → Create course → Add chapters/lessons → Publish → Schedule Live → Publish Replay → Create Quiz/Exercise`
-
-Teachers can only manage content belonging to their own courses. ADMIN can manage platform-wide academic and security operations.
-
-## Stack
-
-- Next.js 16
-- React 19
-- TypeScript
+- Next.js 16 / React 19 / TypeScript
 - Tailwind CSS
-- PostgreSQL on Neon
-- Drizzle ORM
-- Vercel deployment
+- PostgreSQL / Drizzle ORM
 - Node.js 24
+- Vercel-compatible deployment
 
-## Required environment variables
+## Critical separation rules
 
-Use `.env.example` as the source of truth. Never commit real credentials.
-
-Core runtime variables:
-
-- `APP_URL`
-- `AUTH_SECRET`
-- `DATABASE_URL`
-
-One-time seed variables are available for ADMIN and TEACHER account creation and must only be provided through the deployment environment.
+1. Do not change the original PROF HARTI production branch or deployment.
+2. Deploy PROF YOUNES with its own repository, environment variables, database, authentication secret, storage and domain.
+3. Add a distinct curriculum-path model with stable keys `ORDINARY` and `PIONEER`.
+4. Associate students, courses, lives/replays and assessments with the appropriate academic scope.
+5. Enforce path and subscription checks server-side; frontend hiding is not authorization.
+6. Preserve authentication, subscription entitlement, content publishing and server-side grading protections.
+7. Do not seed invented course content, student records, prices, credentials or teacher qualifications.
+8. Do not deploy until the separate database and all environment variables have been verified.
 
 ## Quality gates
 
-Before a production build, the project runs access-control regression tests covering:
-
-- Live resource visibility by lifecycle state
-- Quiz publish integrity
-- PostgreSQL strict SSL connection handling
-
-Recommended release verification:
-
 ```bash
 npm ci
-npm run test:auth
-npm run test:subscriptions
-npm run test:academic
-npm run test:access
+npm run test:qa
 npm run typecheck
 npm run lint
 npm run build
 ```
 
-## Main private routes
-
-Student:
-
-- `/{lang}/dashboard`
-- `/{lang}/courses`
-- `/{lang}/live`
-- `/{lang}/assessments`
-
-Teacher:
-
-- `/{lang}/studio`
-- `/{lang}/studio/live`
-- `/{lang}/studio/assessments`
-
-Admin:
-
-- `/{lang}/admin/academic`
-- `/{lang}/admin/security`
-
-## Documentation
-
-Read in this order when extending the platform:
-
-1. `README.md`
-2. `docs/RELEASE-MVP.md`
-3. `docs/SPEC.md`
-4. `docs/ARCHITECTURE.md`
-5. `docs/DATABASE.md`
-6. `docs/API.md`
-7. `docs/SECURITY.md`
-8. `docs/TASKS.md`
-9. `docs/CHANGELOG.md`
-10. `docs/MASTER-PROMPT.md`
-
-## Reusable platform rule
-
-The authentication, academic structure, content workflow, subscription access, live/replay system and assessment engine form the reusable core. For future teachers, keep this core stable and change branding, subject configuration and educational content rather than rebuilding the platform.
+See `docs/PROF-YOUNES-MIGRATION-PLAN.md` for the staged implementation plan.
