@@ -148,8 +148,8 @@ function sameDay(value: string | null, now: Date) {
 
 function credentialMessage(credential: Credential, rtl: boolean) {
   return rtl
-    ? `السلام عليكم ${credential.fullName}\nحسابك في PROF HARTI Academy تفعل بنجاح.\nالرابط: https://prof-harti.vercel.app/ar/login\nWhatsApp: ${credential.phone}\nكلمة السر: ${credential.password}\nملاحظة: أول جهاز تدخل منه غادي يتسجل كجهاز معتمد للحساب.`
-    : `Bonjour ${credential.fullName},\nVotre compte PROF HARTI Academy est activé.\nLien : https://prof-harti.vercel.app/fr/login\nWhatsApp : ${credential.phone}\nMot de passe : ${credential.password}\nNote : le premier appareil utilisé sera enregistré comme appareil autorisé.`;
+    ? `السلام عليكم ${credential.fullName}\nحسابك في PROF YOUNES Academy تفعل بنجاح.\nالرابط: [رابط المنصة الرسمي]/ar/login\nWhatsApp: ${credential.phone}\nكلمة السر: ${credential.password}\nملاحظة: أول جهاز تدخل منه غادي يتسجل كجهاز معتمد للحساب.`
+    : `Bonjour ${credential.fullName},\nVotre compte PROF YOUNES Academy est activé.\nLien : [lien officiel de la plateforme]/fr/login\nWhatsApp : ${credential.phone}\nMot de passe : ${credential.password}\nNote : le premier appareil utilisé sera enregistré comme appareil autorisé.`;
 }
 
 function userAgentLabel(userAgent: string | null) {
@@ -439,7 +439,7 @@ export function StudentsAdminClient({ lang }: { lang: "ar" | "fr" }) {
   }
 
   function exportStudents() {
-    downloadCsv("prof-harti-eleves.csv", [
+    downloadCsv("prof-younes-eleves.csv", [
       ["fullName", "phone", "studentCode", "level", "stream", "group", "accountStatus", "subscriptionStatus", "deviceBound", "progressPercent", "lastLoginAt"],
       ...filtered.map((student) => [
         student.fullName,
@@ -458,14 +458,14 @@ export function StudentsAdminClient({ lang }: { lang: "ar" | "fr" }) {
   }
 
   function downloadTemplate() {
-    downloadCsv("prof-harti-import-template.csv", [
+    downloadCsv("prof-younes-import-template.csv", [
       ["fullName", "phone", "level", "stream", "group", "password", "studentCode", "offer"],
       ["Nom Eleve", "0612345678", data.levels[0]?.name ?? "2BAC", data.streams[0]?.name ?? "PC", data.groups[0]?.name ?? "", "", "", data.offers[0]?.name ?? ""],
     ]);
   }
 
   function downloadCredentials() {
-    downloadCsv("prof-harti-identifiants-eleves.csv", [
+    downloadCsv("prof-younes-identifiants-eleves.csv", [
       ["fullName", "phone", "password"],
       ...credentials.map((row) => [row.fullName, row.phone, row.password]),
     ]);
@@ -555,7 +555,7 @@ export function StudentsAdminClient({ lang }: { lang: "ar" | "fr" }) {
       <div className="mx-auto max-w-[1600px]">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 text-sm font-black uppercase tracking-[0.2em] text-orange-400">PROF HARTI · ADMIN</p>
+            <p className="mb-2 text-sm font-black uppercase tracking-[0.2em] text-orange-400">PROF YOUNES · ADMIN</p>
             <h1 className="text-3xl font-black sm:text-4xl">{rtl ? "إدارة التلاميذ" : "Gestion des élèves"}</h1>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-white/60">
               {rtl ? "إضافة وتعديل التلاميذ، الاشتراكات، كلمات السر، الأجهزة، التقدم والاستيراد الجماعي من نفس الصفحة." : "Gérez les élèves, abonnements, mots de passe, appareils, progression et imports depuis une seule page."}
