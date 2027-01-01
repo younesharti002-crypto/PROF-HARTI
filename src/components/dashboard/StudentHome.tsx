@@ -97,7 +97,7 @@ export function StudentHome({
               PH
             </span>
             <span>
-              <span className="block text-sm font-extrabold tracking-[0.06em]">PROF HARTI</span>
+              <span className="block text-sm font-extrabold tracking-[0.06em]">PROF YOUNES</span>
               <span className="block text-[9px] font-semibold uppercase tracking-[0.28em] text-accent">Academy</span>
             </span>
           </Link>
@@ -135,7 +135,7 @@ export function StudentHome({
             <div className="flex items-center gap-3">
               <Link href={`/${locale}`} className="flex items-center gap-2 lg:hidden">
                 <span className="grid size-9 place-items-center rounded-xl bg-board-900 text-xs font-black text-accent">PH</span>
-                <span className="text-xs font-black text-board-900">PROF HARTI</span>
+                <span className="text-xs font-black text-board-900">PROF YOUNES</span>
               </Link>
 
               <div className="ms-auto flex items-center gap-3">
