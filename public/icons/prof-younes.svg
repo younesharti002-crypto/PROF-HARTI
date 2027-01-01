@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#050b13"/>
+  <path d="M0 352c100-28 180-16 256 14s156 41 256 5v141H0z" fill="#0b1c31"/>
+  <circle cx="256" cy="235" r="156" fill="none" stroke="#d8a72d" stroke-opacity=".28" stroke-width="8"/>
+  <text x="256" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="178" font-weight="800" letter-spacing="-18" fill="#e4bd5d">PY</text>
+  <path d="M142 338h228" stroke="#d8a72d" stroke-width="7" stroke-linecap="round"/>
+</svg>
