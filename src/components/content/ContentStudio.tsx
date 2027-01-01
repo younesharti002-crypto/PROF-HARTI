@@ -80,7 +80,7 @@ export function ContentStudio({ lang }: { lang: "ar" | "fr" }) {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-4 sm:px-6 lg:px-8">
           <Link href={`/${lang}/studio`} className="flex items-center gap-3">
             <span className="grid size-11 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-lg font-black text-accent">PH</span>
-            <span><span className="block text-sm font-black tracking-wide">PROF HARTI</span><span className="block text-[9px] uppercase tracking-[0.28em] text-accent">Teacher Studio</span></span>
+            <span><span className="block text-sm font-black tracking-wide">PROF YOUNES</span><span className="block text-[9px] uppercase tracking-[0.28em] text-accent">Teacher Studio</span></span>
           </Link>
           <nav className="ms-auto flex flex-wrap gap-2 text-xs font-bold">
             <Link href={`/${lang}/studio`} className="rounded-full bg-accent px-4 py-2 text-board-900">{ar ? "المحتوى" : "Contenu"}</Link>
