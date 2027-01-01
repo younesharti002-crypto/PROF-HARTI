@@ -53,7 +53,7 @@ function optionalUuid(value: unknown): string | null | undefined {
 
 function makeStudentCode() {
   const suffix = crypto.randomUUID().replaceAll("-", "").slice(0, 8).toUpperCase();
-  return `HARTI-${new Date().getFullYear()}-${suffix}`;
+  return `YOUNES-${new Date().getFullYear()}-${suffix}`;
 }
 
 async function validateAcademicScope(
