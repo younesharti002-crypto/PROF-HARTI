@@ -148,8 +148,8 @@ function sameDay(value: string | null, now: Date) {
 
 function credentialMessage(credential: Credential, rtl: boolean) {
   return rtl
-    ? `السلام عليكم ${credential.fullName}\nحسابك في PROF YOUNES Academy تفعل بنجاح.\nالرابط: [رابط المنصة الرسمي]/ar/login\nWhatsApp: ${credential.phone}\nكلمة السر: ${credential.password}\nملاحظة: أول جهاز تدخل منه غادي يتسجل كجهاز معتمد للحساب.`
-    : `Bonjour ${credential.fullName},\nVotre compte PROF YOUNES Academy est activé.\nLien : [lien officiel de la plateforme]/fr/login\nWhatsApp : ${credential.phone}\nMot de passe : ${credential.password}\nNote : le premier appareil utilisé sera enregistré comme appareil autorisé.`;
+    ? `السلام عليكم ${credential.fullName}\nحسابك في PROF YOUNES Academy تفعل بنجاح.\nالرابط: ${window.location.origin}/ar/login\nWhatsApp: ${credential.phone}\nكلمة السر: ${credential.password}\nملاحظة: أول جهاز تدخل منه غادي يتسجل كجهاز معتمد للحساب.`
+    : `Bonjour ${credential.fullName},\nVotre compte PROF YOUNES Academy est activé.\nLien : ${window.location.origin}/fr/login\nWhatsApp : ${credential.phone}\nMot de passe : ${credential.password}\nNote : le premier appareil utilisé sera enregistré comme appareil autorisé.`;
 }
 
 function userAgentLabel(userAgent: string | null) {
