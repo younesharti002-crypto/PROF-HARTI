@@ -70,7 +70,7 @@ export function LiveStudio({ lang }: { lang: "ar" | "fr" }) {
     <main className="min-h-screen bg-board-900 text-chalk" dir={ar ? "rtl" : "ltr"}>
       <div className="border-b border-white/10 bg-[#06111d]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-4 sm:px-6 lg:px-8">
-          <Link href={`/${lang}/studio`} className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-lg font-black text-accent">PH</span><span><span className="block text-sm font-black">PROF HARTI</span><span className="block text-[9px] uppercase tracking-[0.28em] text-accent">Teacher Studio</span></span></Link>
+          <Link href={`/${lang}/studio`} className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-lg font-black text-accent">PY</span><span><span className="block text-sm font-black">PROF HARTI</span><span className="block text-[9px] uppercase tracking-[0.28em] text-accent">Teacher Studio</span></span></Link>
           <nav className="ms-auto flex flex-wrap gap-2 text-xs font-bold">
             <Link href={`/${lang}/studio`} className="rounded-full border border-white/15 px-4 py-2 text-chalk-dim hover:border-accent/40 hover:text-accent">{ar ? "المحتوى" : "Contenu"}</Link>
             <Link href={`/${lang}/studio/live`} className="rounded-full bg-accent px-4 py-2 text-board-900">Live</Link>
