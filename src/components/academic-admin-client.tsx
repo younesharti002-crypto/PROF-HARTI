@@ -145,7 +145,7 @@ export function AcademicAdminClient({ lang }: { lang: "ar" | "fr" }) {
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-orange-400">PROF HARTI · ADMIN</p>
+            <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-orange-400">PROF YOUNES · ADMIN</p>
             <h1 className="text-3xl font-black sm:text-4xl">{rtl ? "الإدارة الأكاديمية" : "Administration académique"}</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-white/60">{rtl ? "إدارة السنة الدراسية، المستويات، الشعب، المجموعات والمواد من نفس المكان." : "Gérez les années, niveaux, filières, groupes et matières depuis un seul espace."}</p>
           </div>
