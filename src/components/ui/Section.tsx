@@ -1,12 +1,8 @@
 import type { ReactNode } from "react";
+import { teacherConfig } from "@/config/teacher";
 
-export const INSTAGRAM_URL = "https://instagram.com/prof_harti";
-
-/**
- * Portrait of Prof Harti used across the public experience.
- * The real WebP is extracted from the approved source image before dev/build and served directly in production.
- */
-export const PORTRAIT_SRC = "/images/prof-harti-portrait-final.webp";
+export const INSTAGRAM_URL = teacherConfig.socials[0].url;
+export const PORTRAIT_SRC = teacherConfig.portraitSrc;
 
 export function Section({
   id,
@@ -18,7 +14,7 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={`scroll-mt-24 px-5 py-16 sm:px-8 md:py-24 ${className}`}>
+    <section id={id} className={"scroll-mt-24 px-5 py-16 sm:px-8 md:py-24 " + className}>
       <div className="mx-auto w-full max-w-7xl">{children}</div>
     </section>
   );
@@ -49,9 +45,7 @@ export function SectionHeading({
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div
-      className={`rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-white/[0.055] to-white/[0.018] p-6 shadow-[0_18px_45px_rgba(0,0,0,0.18)] backdrop-blur-sm ${className}`}
-    >
+    <div className={"rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-white/[0.055] to-white/[0.018] p-6 shadow-[0_18px_45px_rgba(0,0,0,0.18)] backdrop-blur-sm " + className}>
       {children}
     </div>
   );
