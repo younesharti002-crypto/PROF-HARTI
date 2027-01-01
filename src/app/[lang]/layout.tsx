@@ -44,19 +44,16 @@ export async function generateMetadata({
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    applicationName: "PROF HARTI Academy",
+    applicationName: "PROF YOUNES Academy",
     manifest: "/manifest.webmanifest",
     icons: {
-      icon: [
-        { url: "/icons/icon-192-v2.png", sizes: "192x192", type: "image/png" },
-        { url: "/icons/icon-512-v2.png", sizes: "512x512", type: "image/png" },
-      ],
-      apple: [{ url: "/icons/apple-touch-icon-v2.png", sizes: "180x180", type: "image/png" }],
+      icon: [{ url: "/icons/prof-younes.svg", type: "image/svg+xml" }],
+      apple: [{ url: "/icons/prof-younes.svg", type: "image/svg+xml" }],
     },
     appleWebApp: {
       capable: true,
       statusBarStyle: "black-translucent",
-      title: "PROF HARTI Academy",
+      title: "PROF YOUNES Academy",
     },
     alternates: {
       languages: {
