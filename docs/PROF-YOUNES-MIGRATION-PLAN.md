@@ -18,11 +18,11 @@
 
 ## Phase 1 — identity and public experience
 - [x] Create an isolated development branch from current main.
-- [ ] Add a dedicated teacher identity and social configuration.
-- [ ] Replace public Arabic/French PROF HARTI copy with PROF YOUNES positioning.
-- [ ] Present the two learning paths separately on the public landing page.
-- [ ] Update PWA manifest and package name.
-- [ ] Use a temporary brand placeholder until approved PROF YOUNES artwork is available.
+- [x] Add a dedicated teacher identity and social configuration.
+- [x] Replace public Arabic/French copy with PROF YOUNES positioning.
+- [x] Present the two learning paths separately on the public landing page.
+- [x] Update PWA manifest and package name.
+- [x] Use a temporary brand placeholder until approved PROF YOUNES artwork is available.
 - [ ] Run CI, typecheck, lint and production build.
 
 ## Phase 2 — academic model
@@ -53,3 +53,12 @@ Required design:
 - Run auth, subscription, academic, content-access, assessment, typecheck, lint and build checks.
 - Check Arabic RTL, French LTR, mobile breakpoints and all external social links.
 - Confirm no PROF HARTI identifiers remain on PROF YOUNES public surfaces.
+
+
+## Current implementation notes
+
+- The public site and primary student/admin/teacher surfaces now use PROF YOUNES naming.
+- Student-generated codes use the YOUNES prefix.
+- Student credential messages use the active deployment origin instead of the PROF HARTI domain.
+- The inherited portrait extraction prebuild hook has been removed; no PROF HARTI portrait is reused.
+- The curriculum-path schema and end-to-end academic isolation are not implemented yet; they remain a release blocker.
